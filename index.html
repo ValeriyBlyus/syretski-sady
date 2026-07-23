@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сирецькі нові Сади — Візуальна презентація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-dark:#2F3E21;
+  --brown-dark:#3A2C1F;
+  --green-oak:#758956;
+  --brown-walnut:#6A5746;
+  --orange:#EF9C40;
+  --cream:#F5E6C5;
+
+  --bg:#25301A;
+  --bg-deep:#1E2717;
+  --panel:#33291D;
+  --ink:#F5E6C5;
+  --ink-dim:#C9C0A4;
+
+  --font-display:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-accent:"Playfair Display",Georgia,serif;
+  --font-body:"Inter",sans-serif;
+
+  --ease:cubic-bezier(.22,.68,0,1);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,video{max-width:100%;display:block;}
+a{color:inherit;}
+::selection{background:var(--orange);color:var(--brown-dark);}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+/* ---------- utility ---------- */
+.wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 32px;
+}
+.eyebrow{
+  font-family:var(--font-display);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.28em;
+  font-size:12px;
+  color:var(--orange);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{
+  content:"";
+  width:28px;height:2px;
+  background:var(--orange);
+  display:inline-block;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity .9s var(--ease), transform .9s var(--ease);
+  will-change:opacity, transform;
+}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+.reveal.d1{transition-delay:.08s;}
+.reveal.d2{transition-delay:.16s;}
+.reveal.d3{transition-delay:.24s;}
+.reveal.d4{transition-delay:.32s;}
+
+.italic-accent{
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:600;
+  color:var(--orange);
+}
+
+/* ---------- header ---------- */
+.site-header{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 32px;
+  transition:background .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease);
+}
+.site-header.scrolled{
+  background:rgba(30,39,23,.86);
+  backdrop-filter:blur(14px);
+  padding:14px 32px;
+  box-shadow:0 1px 0 rgba(245,230,197,.08);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.brand__badge{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.brand__badge img{height:27px;width:auto;display:block;}
+.brand__word{
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:.02em;
+  font-size:15px;
+  line-height:1.2;
+  color:var(--ink);
+}
+.brand__word span{
+  display:block;
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:500;
+  color:var(--ink-dim);
+  font-size:12px;
+}
+.site-header nav{
+  display:flex;
+  gap:34px;
+  font-family:var(--font-display);
+  font-weight:700;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.14em;
+}
+.site-header nav a{
+  text-decoration:none;
+  color:var(--ink-dim);
+  position:relative;
+  padding-bottom:4px;
+}
+.site-header nav a::after{
+  content:"";
+  position:absolute;left:0;bottom:0;
+  width:0%;height:1px;
+  background:var(--orange);
+  transition:width .35s var(--ease);
+}
+.site-header nav a:hover{color:var(--ink);}
+.site-header nav a:hover::after{width:100%;}
+@media (max-width:760px){ .site-header nav{display:none;} }
+
+/* ---------- horizon / sun motif ---------- */
+.horizon{
+  position:relative;
+  height:120px;
+  overflow:hidden;
+  background:linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+}
+.horizon::before{
+  content:"";
+  position:absolute;
+  left:0; right:0; top:50%;
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(245,230,197,.28), transparent);
+}
+.horizon__sun{
+  position:absolute;
+  top:50%;
+  width:34px;height:34px;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 35% 30%, #ffd79a, var(--orange) 55%, var(--brown-walnut) 100%);
+  box-shadow:0 0 30px 6px rgba(239,156,64,.55);
+  left:0%;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  height:100vh;
+  min-height:640px;
+  display:flex;
+  align-items:flex-end;
+  overflow:hidden;
+  background:var(--bg-deep);
+}
+.hero__media{
+  position:absolute;
+  inset:-8% 0 0 0;
+  height:116%;
+  z-index:0;
+}
+.hero__media video, .hero__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 30%;
+}
+.hero__scrim{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(20,26,14,.55) 0%, rgba(20,26,14,.15) 30%, rgba(20,26,14,.35) 60%, rgba(18,23,13,.96) 100%);
+  z-index:1;
+}
+.hero__content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:0 32px 84px;
+}
+.hero__inner{
+  max-width:1240px;
+  margin:0 auto;
+}
+.hero__eyebrow{
+  color:var(--cream);
+  opacity:.85;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-size:clamp(44px, 8vw, 108px);
+  line-height:.98;
+  margin:0 0 22px;
+  color:var(--ink);
+}
+.hero__sub{
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(18px, 2.4vw, 28px);
+  color:var(--cream);
+  max-width:640px;
+  margin:0 0 40px;
+}
+.hero__meta{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.hero__scroll{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:11px;
+  color:var(--ink-dim);
+}
+.hero__scroll-line{
+  width:1px;height:38px;
+  background:linear-gradient(180deg, var(--orange), transparent);
+  position:relative;
+  overflow:hidden;
+}
+.hero__scroll-line span{
+  position:absolute; left:0; top:-40%;
+  width:100%; height:40%;
+  background:var(--orange);
+  animation:scrollLine 1.8s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%{top:-40%;}
+  60%{top:100%;}
+  100%{top:100%;}
+}
+.hero__stats{
+  display:flex;
+  gap:32px;
+  font-family:var(--font-display);
+}
+.hero__stats div b{
+  display:block;
+  font-size:22px;
+  font-weight:800;
+  color:var(--orange);
+}
+.hero__stats div small{
+  display:block;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+
+/* ---------- section shell ---------- */
+section{
+  position:relative;
+  padding:118px 0;
+}
+.section-head{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:60px;
+  margin-bottom:64px;
+  align-items:end;
+}
+.section-head h2{
+  font-family:var(--font-display);
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-size:clamp(32px,4.4vw,54px);
+  line-height:1.05;
+  margin:18px 0 0;
+  color:var(--ink);
+}
+.section-head p{
+  font-size:17px;
+  color:var(--ink-dim);
+  max-width:44ch;
+  margin:0;
+}
+@media (max-width:840px){
+  .section-head{grid-template-columns:1fr; gap:20px;}
+}
+
+/* ---------- intro / concept ---------- */
+.intro{background:var(--bg);}
+.intro__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+.intro__quote{
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(24px,3vw,34px);
+  line-height:1.35;
+  color:var(--cream);
+  border-left:2px solid var(--orange);
+  padding-left:28px;
+}
+.intro__body p{
+  color:var(--ink-dim);
+  font-size:17px;
+  margin:0 0 18px;
+}
+.intro__body strong{color:var(--ink); font-weight:600;}
+@media (max-width:840px){
+  .intro__grid{grid-template-columns:1fr;}
+}
+
+/* ---------- video showcase ---------- */
+.reels{background:var(--bg-deep);}
+.reel{
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  gap:70px;
+  align-items:center;
+  padding:70px 0;
+  border-top:1px solid rgba(245,230,197,.1);
+}
+.reel:first-of-type{border-top:none;}
+.reel:nth-child(even){
+  grid-template-columns:1.15fr .85fr;
+}
+.reel:nth-child(even) .reel__frame{order:2;}
+.reel:nth-child(even) .reel__text{order:1;}
+
+.reel__text .reel__index{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:.2em;
+  color:var(--orange);
+  margin-bottom:14px;
+  display:block;
+}
+.reel__text h3{
+  font-family:var(--font-display);
+  font-weight:800;
+  letter-spacing:-.01em;
+  font-size:clamp(26px,3.2vw,40px);
+  margin:0 0 16px;
+  color:var(--ink);
+}
+.reel__text p{
+  color:var(--ink-dim);
+  font-size:16.5px;
+  max-width:42ch;
+  margin:0;
+}
+
+.reel__frame{
+  position:relative;
+  margin:0 auto;
+  width:min(300px, 78vw);
+}
+.reel__phone{
+  position:relative;
+  aspect-ratio:9/17.5;
+  border-radius:34px;
+  padding:10px;
+  background:linear-gradient(160deg, #4a3c2c, var(--brown-dark) 60%);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(245,230,197,.06);
+  transform-style:preserve-3d;
+  transition:transform .35s var(--ease);
+  will-change:transform;
+}
+.reel__screen{
+  position:relative;
+  width:100%;height:100%;
+  border-radius:26px;
+  overflow:hidden;
+  background:#111;
+}
+.reel__screen video, .reel__screen img{
+  width:100%;height:100%;
+  object-fit:cover;
+  position:absolute;inset:0;
+}
+.reel__notch{
+  position:absolute;
+  top:14px;left:50%;
+  transform:translateX(-50%);
+  width:64px;height:6px;
+  border-radius:4px;
+  background:rgba(0,0,0,.55);
+  z-index:3;
+}
+.reel__toggle{
+  position:absolute;
+  right:12px;bottom:12px;
+  z-index:4;
+  width:38px;height:38px;
+  border-radius:50%;
+  background:rgba(20,20,15,.55);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(245,230,197,.35);
+  color:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:background .25s;
+}
+.reel__toggle:hover{background:rgba(239,156,64,.85); color:var(--brown-dark);}
+.reel__toggle svg{width:16px;height:16px;}
+
+@media (max-width:840px){
+  .reel, .reel:nth-child(even){grid-template-columns:1fr; gap:32px;}
+  .reel:nth-child(even) .reel__frame{order:1;}
+  .reel:nth-child(even) .reel__text{order:2;}
+  .reel{padding:44px 0; text-align:center;}
+  .reel__text p{margin:0 auto;}
+}
+
+/* ---------- gallery ---------- */
+.gallery{background:var(--bg);}
+.gallery__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+  gap:12px;
+}
+.gallery__item{
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  background:var(--panel);
+  aspect-ratio:3/4;
+  border:none;
+  padding:0;
+  margin:0;
+  cursor:zoom-in;
+  display:block;
+  width:100%;
+  font:inherit;
+  color:inherit;
+}
+.gallery__item img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transform:scale(1.16);
+  transition:transform .6s var(--ease);
+}
+.gallery__item:hover img{transform:scale(1.26) !important;}
+.gallery__item::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(18,23,13,.85) 100%);
+  opacity:0;
+  transition:opacity .4s;
+}
+.gallery__item:hover::after{opacity:1;}
+.gallery__item::before{
+  content:"⤢";
+  position:absolute;
+  top:10px; right:10px;
+  z-index:2;
+  width:28px;height:28px;
+  border-radius:50%;
+  background:rgba(18,23,13,.55);
+  color:var(--cream);
+  font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .3s, transform .3s;
+}
+.gallery__item:hover::before{opacity:1; transform:scale(1);}
+.gallery__cap{
+  position:absolute;
+  left:14px;bottom:12px;
+  right:14px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.06em;
+  color:var(--cream);
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .4s, transform .4s;
+  text-align:left;
+}
+.gallery__item:hover .gallery__cap{opacity:1; transform:translateY(0);}
+
+@media (max-width:900px){
+  .gallery__grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ---------- lightbox ---------- */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(14,18,10,.94);
+  backdrop-filter:blur(6px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .35s var(--ease);
+  padding:60px 24px;
+}
+.lightbox.is-open{opacity:1; visibility:visible;}
+.lightbox__frame{
+  position:relative;
+  max-width:min(1200px, 92vw);
+  max-height:88vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transform:scale(.96);
+  transition:transform .35s var(--ease);
+}
+.lightbox.is-open .lightbox__frame{transform:scale(1);}
+.lightbox__frame img{
+  max-width:100%;
+  max-height:78vh;
+  width:auto;
+  border-radius:10px;
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.6);
+  opacity:0;
+  transition:opacity .3s;
+}
+.lightbox__frame img.is-loaded{opacity:1;}
+.lightbox__cap{
+  margin-top:16px;
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:.08em;
+  font-size:12px;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+}
+.lightbox__close, .lightbox__prev, .lightbox__next{
+  position:fixed;
+  z-index:1001;
+  background:rgba(245,230,197,.08);
+  border:1px solid rgba(245,230,197,.25);
+  color:var(--cream);
+  border-radius:50%;
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:background .25s, transform .25s;
+}
+.lightbox__close:hover, .lightbox__prev:hover, .lightbox__next:hover{
+  background:var(--orange); color:var(--brown-dark);
+}
+.lightbox__close{top:24px; right:24px;}
+.lightbox__prev{left:24px; top:50%; transform:translateY(-50%);}
+.lightbox__next{right:24px; top:50%; transform:translateY(-50%);}
+.lightbox__prev:hover, .lightbox__next:hover{transform:translateY(-50%) scale(1.06);}
+.lightbox__counter{
+  position:fixed;
+  bottom:24px; left:50%;
+  transform:translateX(-50%);
+  font-family:var(--font-display);
+  font-size:12px;
+  letter-spacing:.1em;
+  color:var(--ink-dim);
+  z-index:1001;
+}
+@media (max-width:700px){
+  .lightbox__prev{left:10px;}
+  .lightbox__next{right:10px;}
+  .lightbox__close{top:14px; right:14px;}
+}
+
+/* ---------- palette / type ---------- */
+.brandsec{background:var(--bg-deep);}
+.swatches{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:14px;
+  margin-bottom:80px;
+}
+.swatch{
+  border-radius:14px;
+  padding:18px 16px;
+  min-height:132px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  font-family:var(--font-display);
+}
+.swatch b{font-size:13px; font-weight:700;}
+.swatch span{font-size:11px; opacity:.75; letter-spacing:.03em;}
+@media (max-width:900px){
+  .swatches{grid-template-columns:repeat(3,1fr);}
+}
+@media (max-width:560px){
+  .swatches{grid-template-columns:repeat(2,1fr);}
+}
+
+.type-demo{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:40px;
+  border-top:1px solid rgba(245,230,197,.12);
+  padding-top:56px;
+}
+.type-demo__block small{
+  display:block;
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:11px;
+  color:var(--ink-dim);
+  margin-bottom:14px;
+}
+.type-demo__block .t1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:34px;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.type-demo__block .t2{
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:600;
+  font-size:26px;
+  color:var(--orange);
+}
+.type-demo__block .t3{
+  font-family:var(--font-body);
+  font-size:16px;
+  color:var(--ink-dim);
+  line-height:1.7;
+}
+@media (max-width:840px){
+  .type-demo{grid-template-columns:1fr; gap:32px;}
+}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--bg-deep);
+  padding:80px 0 40px;
+  border-top:1px solid rgba(245,230,197,.1);
+}
+.footer__top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:40px;
+  margin-bottom:56px;
+}
+.footer__brand{
+  display:flex;align-items:center;gap:14px;
+}
+.footer__brand img{width:auto;height:44px;}
+.footer__brand div{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:17px;
+}
+.footer__brand span{
+  display:block;
+  font-family:var(--font-accent);
+  font-style:italic;
+  font-weight:500;
+  color:var(--ink-dim);
+  font-size:13px;
+}
+.footer__note{
+  max-width:360px;
+  color:var(--ink-dim);
+  font-size:14.5px;
+}
+.footer__bottom{
+  display:flex;
+  justify-content:space-between;
+  color:var(--ink-dim);
+  font-size:12.5px;
+  letter-spacing:.03em;
+  flex-wrap:wrap;
+  gap:12px;
+  font-family:var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+/* fade-in for lazy media */
+.media-fade{opacity:0; transition:opacity .6s ease;}
+.media-fade.loaded{opacity:1;}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a href="#top" class="brand">
+    <span class="brand__badge"><img src="assets/logo.png" alt="Сирецькі нові Сади"></span>
+    <span class="brand__word">Сирецькі нові Сади<span>Візуальна презентація</span></span>
+  </a>
+  <nav>
+    <a href="#concept">Проєкт</a>
+    <a href="#reels">Анімація</a>
+    <a href="#gallery">Кадри</a>
+  </nav>
+</header>
+
+<div id="top"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__media" id="heroMedia">
+    <video autoplay muted loop playsinline poster="assets/poster-hero.jpg">
+      <source src="assets/video-hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <div class="hero__inner">
+      <div class="eyebrow hero__eyebrow reveal in-view">Візуальна презентація проєкту</div>
+      <h1 class="reveal in-view d1">Сирецькі<br>нові Сади</h1>
+      <p class="hero__sub reveal in-view d2">Двір, у якому місто нарешті видихає — архітектурна візуалізація та анімаційна кампанія комплексу.</p>
+      <div class="hero__meta reveal in-view d3">
+        <div class="hero__scroll">
+          <div class="hero__scroll-line"><span></span></div>
+          Гортайте вниз
+        </div>
+        <div class="hero__stats">
+          <div><b>05</b><small>Відеосценаріїв</small></div>
+          <div><b>49</b><small>Кадрів візуалізації</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="horizon" data-horizon><div class="horizon__sun" data-sun></div></div>
+
+<!-- CONCEPT -->
+<section class="intro" id="concept">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Про проєкт</div>
+        <h2 class="reveal d1" data-parallax="22">Один двір.<br>П'ять сценаріїв.<br>Ціле життя.</h2>
+      </div>
+    </div>
+    <div class="intro__grid">
+      <div class="intro__quote reveal" data-parallax="-20">«Двір проєктували так само уважно, як квартиру»</div>
+      <div class="intro__body reveal d2" data-parallax="16">
+        <p>Перед початком роботи ми занурилися в архітектуру комплексу, щоб зрозуміти не лише його форму, а й характер. Нас надихнули природні матеріали, стримана геометрія фасадів, продумані громадські простори та відчуття спокою, яке закладене в кожному елементі проєкту.</p>
+        <p>Ми прагнули передати не просто зовнішній вигляд, а атмосферу місця — як світло взаємодіє з архітектурою, як зелень пом'якшує простір і як змінюється сприйняття двору протягом дня.</p>
+        <p>Матеріали нижче демонструють, як архітектурна концепція стала основою для створення анімацій і фінальних візуалізацій.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="horizon" data-horizon><div class="horizon__sun" data-sun></div></div>
+
+<!-- REELS / VIDEO SHOWCASE -->
+<section class="reels" id="reels">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Анімація</div>
+        <h2 class="reveal d1" data-parallax="24">Двір у русі</h2>
+      </div>
+      <p class="reveal d2" data-parallax="-14">П'ять вертикальних роликів, знятих оком мешканця — формат, готовий для сторіз і презентаційного показу клієнту.</p>
+    </div>
+
+    <div class="reel-list">
+      <!-- Reel 1 -->
+      <article class="reel">
+        <div class="reel__text reveal">
+          <span class="reel__index">01 · Погляд згори</span>
+          <h3>Комплекс у золоту годину</h3>
+          <p>Загальний план забудови на заході сонця — дахи, тераси й масштаб кварталу видно одним поглядом.</p>
+        </div>
+        <div class="reel__frame reveal d2" data-parallax="26">
+          <div class="reel__phone">
+            <div class="reel__screen">
+              <div class="reel__notch"></div>
+              <video class="js-reel" muted loop playsinline poster="assets/poster-3w.jpg" data-src="assets/video-3w.mp4"></video>
+              <button class="reel__toggle" aria-label="Звук" data-sound-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reel 2 -->
+      <article class="reel">
+        <div class="reel__text reveal">
+          <span class="reel__index">02 · Присмерк саду</span>
+          <h3>Тепле світло крізь крони</h3>
+          <p>Багато зелені на першому плані — двір читається радше як парк, ніж просто прибудинкова територія.</p>
+        </div>
+        <div class="reel__frame reveal d2" data-parallax="-30">
+          <div class="reel__phone">
+            <div class="reel__screen">
+              <div class="reel__notch"></div>
+              <video class="js-reel" muted loop playsinline poster="assets/poster-5w.jpg" data-src="assets/video-5w.mp4"></video>
+              <button class="reel__toggle" aria-label="Звук" data-sound-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reel 3 -->
+      <article class="reel">
+        <div class="reel__text reveal">
+          <span class="reel__index">03 · Алеями двору</span>
+          <h3>Прогулянка крізь простір</h3>
+          <p>Кущі та трава на передньому плані, будинки — у м'якому фокусі позаду: масштаб людини, а не будівлі.</p>
+        </div>
+        <div class="reel__frame reveal d2" data-parallax="28">
+          <div class="reel__phone">
+            <div class="reel__screen">
+              <div class="reel__notch"></div>
+              <video class="js-reel" muted loop playsinline poster="assets/poster-2w.jpg" data-src="assets/video-2w.mp4"></video>
+              <button class="reel__toggle" aria-label="Звук" data-sound-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reel 4 -->
+      <article class="reel">
+        <div class="reel__text reveal">
+          <span class="reel__index">04 · Простір для життя</span>
+          <h3>Майданчики в тіні дерев</h3>
+          <p>Ігрова та спортивна зони під деревʼяною перголою — місце, куди хочеться повертатись щодня.</p>
+        </div>
+        <div class="reel__frame reveal d2" data-parallax="-26">
+          <div class="reel__phone">
+            <div class="reel__screen">
+              <div class="reel__notch"></div>
+              <video class="js-reel" muted loop playsinline poster="assets/poster-4w.jpg" data-src="assets/video-4w.mp4"></video>
+              <button class="reel__toggle" aria-label="Звук" data-sound-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reel 5 -->
+      <article class="reel">
+        <div class="reel__text reveal">
+          <span class="reel__index">05 · У деталях</span>
+          <h3>Погляд угору крізь листя</h3>
+          <p>Макроплан рослинності на передньому плані змінює відчуття масштабу самої будівлі.</p>
+        </div>
+        <div class="reel__frame reveal d2" data-parallax="30">
+          <div class="reel__phone">
+            <div class="reel__screen">
+              <div class="reel__notch"></div>
+              <video class="js-reel" muted loop playsinline poster="assets/poster-1w.jpg" data-src="assets/video-1w.mp4"></video>
+              <button class="reel__toggle" aria-label="Звук" data-sound-toggle>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9v6h4l5 5V4L7 9H3z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="horizon" data-horizon><div class="horizon__sun" data-sun></div></div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">Візуалізація</div>
+        <h2 class="reveal d1" data-parallax="24">Кадри двору</h2>
+      </div>
+      <p class="reveal d2" data-parallax="-14">Повна послідовність кадрів фінальної анімації — натисніть на будь-який, щоб розгорнути на весь екран.</p>
+    </div>
+
+    <div class="gallery__grid">
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-01.jpg" data-caption="Кадр 01 · 0:00"><img loading="lazy" src="assets/thumb-01.jpg" alt="Кадр 01 з анімації, 0:00"><span class="gallery__cap">Кадр 01 · 0:00</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="22" data-full="assets/gallery-02.jpg" data-caption="Кадр 02 · 0:04"><img loading="lazy" src="assets/thumb-02.jpg" alt="Кадр 02 з анімації, 0:04"><span class="gallery__cap">Кадр 02 · 0:04</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-16" data-full="assets/gallery-03.jpg" data-caption="Кадр 03 · 0:09"><img loading="lazy" src="assets/thumb-03.jpg" alt="Кадр 03 з анімації, 0:09"><span class="gallery__cap">Кадр 03 · 0:09</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="14" data-full="assets/gallery-04.jpg" data-caption="Кадр 04 · 0:14"><img loading="lazy" src="assets/thumb-04.jpg" alt="Кадр 04 з анімації, 0:14"><span class="gallery__cap">Кадр 04 · 0:14</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-20" data-full="assets/gallery-05.jpg" data-caption="Кадр 05 · 0:19"><img loading="lazy" src="assets/thumb-05.jpg" alt="Кадр 05 з анімації, 0:19"><span class="gallery__cap">Кадр 05 · 0:19</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="16" data-full="assets/gallery-06.jpg" data-caption="Кадр 06 · 0:23"><img loading="lazy" src="assets/thumb-06.jpg" alt="Кадр 06 з анімації, 0:23"><span class="gallery__cap">Кадр 06 · 0:23</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-18" data-full="assets/gallery-07.jpg" data-caption="Кадр 07 · 0:28"><img loading="lazy" src="assets/thumb-07.jpg" alt="Кадр 07 з анімації, 0:28"><span class="gallery__cap">Кадр 07 · 0:28</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="20" data-full="assets/gallery-08.jpg" data-caption="Кадр 08 · 0:33"><img loading="lazy" src="assets/thumb-08.jpg" alt="Кадр 08 з анімації, 0:33"><span class="gallery__cap">Кадр 08 · 0:33</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-09.jpg" data-caption="Кадр 09 · 0:38"><img loading="lazy" src="assets/thumb-09.jpg" alt="Кадр 09 з анімації, 0:38"><span class="gallery__cap">Кадр 09 · 0:38</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="18" data-full="assets/gallery-10.jpg" data-caption="Кадр 10 · 0:43"><img loading="lazy" src="assets/thumb-10.jpg" alt="Кадр 10 з анімації, 0:43"><span class="gallery__cap">Кадр 10 · 0:43</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-11.jpg" data-caption="Кадр 11 · 0:47"><img loading="lazy" src="assets/thumb-11.jpg" alt="Кадр 11 з анімації, 0:47"><span class="gallery__cap">Кадр 11 · 0:47</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="22" data-full="assets/gallery-12.jpg" data-caption="Кадр 12 · 0:52"><img loading="lazy" src="assets/thumb-12.jpg" alt="Кадр 12 з анімації, 0:52"><span class="gallery__cap">Кадр 12 · 0:52</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-16" data-full="assets/gallery-13.jpg" data-caption="Кадр 13 · 0:57"><img loading="lazy" src="assets/thumb-13.jpg" alt="Кадр 13 з анімації, 0:57"><span class="gallery__cap">Кадр 13 · 0:57</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="14" data-full="assets/gallery-14.jpg" data-caption="Кадр 14 · 1:02"><img loading="lazy" src="assets/thumb-14.jpg" alt="Кадр 14 з анімації, 1:02"><span class="gallery__cap">Кадр 14 · 1:02</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-20" data-full="assets/gallery-15.jpg" data-caption="Кадр 15 · 1:07"><img loading="lazy" src="assets/thumb-15.jpg" alt="Кадр 15 з анімації, 1:07"><span class="gallery__cap">Кадр 15 · 1:07</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="16" data-full="assets/gallery-16.jpg" data-caption="Кадр 16 · 1:12"><img loading="lazy" src="assets/thumb-16.jpg" alt="Кадр 16 з анімації, 1:12"><span class="gallery__cap">Кадр 16 · 1:12</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-18" data-full="assets/gallery-17.jpg" data-caption="Кадр 17 · 1:17"><img loading="lazy" src="assets/thumb-17.jpg" alt="Кадр 17 з анімації, 1:17"><span class="gallery__cap">Кадр 17 · 1:17</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="20" data-full="assets/gallery-18.jpg" data-caption="Кадр 18 · 1:27"><img loading="lazy" src="assets/thumb-18.jpg" alt="Кадр 18 з анімації, 1:27"><span class="gallery__cap">Кадр 18 · 1:27</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-19.jpg" data-caption="Кадр 19 · 1:32"><img loading="lazy" src="assets/thumb-19.jpg" alt="Кадр 19 з анімації, 1:32"><span class="gallery__cap">Кадр 19 · 1:32</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="18" data-full="assets/gallery-20.jpg" data-caption="Кадр 20 · 1:37"><img loading="lazy" src="assets/thumb-20.jpg" alt="Кадр 20 з анімації, 1:37"><span class="gallery__cap">Кадр 20 · 1:37</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-21.jpg" data-caption="Кадр 21 · 1:42"><img loading="lazy" src="assets/thumb-21.jpg" alt="Кадр 21 з анімації, 1:42"><span class="gallery__cap">Кадр 21 · 1:42</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="22" data-full="assets/gallery-22.jpg" data-caption="Кадр 22 · 1:47"><img loading="lazy" src="assets/thumb-22.jpg" alt="Кадр 22 з анімації, 1:47"><span class="gallery__cap">Кадр 22 · 1:47</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-16" data-full="assets/gallery-23.jpg" data-caption="Кадр 23 · 1:52"><img loading="lazy" src="assets/thumb-23.jpg" alt="Кадр 23 з анімації, 1:52"><span class="gallery__cap">Кадр 23 · 1:52</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="14" data-full="assets/gallery-24.jpg" data-caption="Кадр 24 · 1:57"><img loading="lazy" src="assets/thumb-24.jpg" alt="Кадр 24 з анімації, 1:57"><span class="gallery__cap">Кадр 24 · 1:57</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-20" data-full="assets/gallery-25.jpg" data-caption="Кадр 25 · 2:02"><img loading="lazy" src="assets/thumb-25.jpg" alt="Кадр 25 з анімації, 2:02"><span class="gallery__cap">Кадр 25 · 2:02</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="16" data-full="assets/gallery-26.jpg" data-caption="Кадр 26 · 2:07"><img loading="lazy" src="assets/thumb-26.jpg" alt="Кадр 26 з анімації, 2:07"><span class="gallery__cap">Кадр 26 · 2:07</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-18" data-full="assets/gallery-27.jpg" data-caption="Кадр 27 · 2:12"><img loading="lazy" src="assets/thumb-27.jpg" alt="Кадр 27 з анімації, 2:12"><span class="gallery__cap">Кадр 27 · 2:12</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="20" data-full="assets/gallery-28.jpg" data-caption="Кадр 28 · 2:17"><img loading="lazy" src="assets/thumb-28.jpg" alt="Кадр 28 з анімації, 2:17"><span class="gallery__cap">Кадр 28 · 2:17</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-29.jpg" data-caption="Кадр 29 · 2:22"><img loading="lazy" src="assets/thumb-29.jpg" alt="Кадр 29 з анімації, 2:22"><span class="gallery__cap">Кадр 29 · 2:22</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="18" data-full="assets/gallery-30.jpg" data-caption="Кадр 30 · 2:27"><img loading="lazy" src="assets/thumb-30.jpg" alt="Кадр 30 з анімації, 2:27"><span class="gallery__cap">Кадр 30 · 2:27</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-31.jpg" data-caption="Кадр 31 · 2:32"><img loading="lazy" src="assets/thumb-31.jpg" alt="Кадр 31 з анімації, 2:32"><span class="gallery__cap">Кадр 31 · 2:32</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="22" data-full="assets/gallery-32.jpg" data-caption="Кадр 32 · 2:37"><img loading="lazy" src="assets/thumb-32.jpg" alt="Кадр 32 з анімації, 2:37"><span class="gallery__cap">Кадр 32 · 2:37</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-16" data-full="assets/gallery-33.jpg" data-caption="Кадр 33 · 2:42"><img loading="lazy" src="assets/thumb-33.jpg" alt="Кадр 33 з анімації, 2:42"><span class="gallery__cap">Кадр 33 · 2:42</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="14" data-full="assets/gallery-34.jpg" data-caption="Кадр 34 · 2:47"><img loading="lazy" src="assets/thumb-34.jpg" alt="Кадр 34 з анімації, 2:47"><span class="gallery__cap">Кадр 34 · 2:47</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-20" data-full="assets/gallery-35.jpg" data-caption="Кадр 35 · 2:52"><img loading="lazy" src="assets/thumb-35.jpg" alt="Кадр 35 з анімації, 2:52"><span class="gallery__cap">Кадр 35 · 2:52</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="16" data-full="assets/gallery-36.jpg" data-caption="Кадр 36 · 2:57"><img loading="lazy" src="assets/thumb-36.jpg" alt="Кадр 36 з анімації, 2:57"><span class="gallery__cap">Кадр 36 · 2:57</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-18" data-full="assets/gallery-37.jpg" data-caption="Кадр 37 · 3:02"><img loading="lazy" src="assets/thumb-37.jpg" alt="Кадр 37 з анімації, 3:02"><span class="gallery__cap">Кадр 37 · 3:02</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="20" data-full="assets/gallery-38.jpg" data-caption="Кадр 38 · 3:07"><img loading="lazy" src="assets/thumb-38.jpg" alt="Кадр 38 з анімації, 3:07"><span class="gallery__cap">Кадр 38 · 3:07</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-39.jpg" data-caption="Кадр 39 · 3:12"><img loading="lazy" src="assets/thumb-39.jpg" alt="Кадр 39 з анімації, 3:12"><span class="gallery__cap">Кадр 39 · 3:12</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="18" data-full="assets/gallery-40.jpg" data-caption="Кадр 40 · 3:17"><img loading="lazy" src="assets/thumb-40.jpg" alt="Кадр 40 з анімації, 3:17"><span class="gallery__cap">Кадр 40 · 3:17</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-41.jpg" data-caption="Кадр 41 · 4:07"><img loading="lazy" src="assets/thumb-41.jpg" alt="Кадр 41 з анімації, 4:07"><span class="gallery__cap">Кадр 41 · 4:07</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="22" data-full="assets/gallery-42.jpg" data-caption="Кадр 42 · 4:12"><img loading="lazy" src="assets/thumb-42.jpg" alt="Кадр 42 з анімації, 4:12"><span class="gallery__cap">Кадр 42 · 4:12</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-16" data-full="assets/gallery-43.jpg" data-caption="Кадр 43 · 4:16"><img loading="lazy" src="assets/thumb-43.jpg" alt="Кадр 43 з анімації, 4:16"><span class="gallery__cap">Кадр 43 · 4:16</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="14" data-full="assets/gallery-44.jpg" data-caption="Кадр 44 · 4:21"><img loading="lazy" src="assets/thumb-44.jpg" alt="Кадр 44 з анімації, 4:21"><span class="gallery__cap">Кадр 44 · 4:21</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-20" data-full="assets/gallery-45.jpg" data-caption="Кадр 45 · 4:26"><img loading="lazy" src="assets/thumb-45.jpg" alt="Кадр 45 з анімації, 4:26"><span class="gallery__cap">Кадр 45 · 4:26</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="16" data-full="assets/gallery-46.jpg" data-caption="Кадр 46 · 4:31"><img loading="lazy" src="assets/thumb-46.jpg" alt="Кадр 46 з анімації, 4:31"><span class="gallery__cap">Кадр 46 · 4:31</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-18" data-full="assets/gallery-47.jpg" data-caption="Кадр 47 · 4:35"><img loading="lazy" src="assets/thumb-47.jpg" alt="Кадр 47 з анімації, 4:35"><span class="gallery__cap">Кадр 47 · 4:35</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="20" data-full="assets/gallery-48.jpg" data-caption="Кадр 48 · 4:40"><img loading="lazy" src="assets/thumb-48.jpg" alt="Кадр 48 з анімації, 4:40"><span class="gallery__cap">Кадр 48 · 4:40</span></button>
+      <button type="button" class="gallery__item reveal" data-parallax="-14" data-full="assets/gallery-49.jpg" data-caption="Кадр 49 · 4:45"><img loading="lazy" src="assets/thumb-49.jpg" alt="Кадр 49 з анімації, 4:45"><span class="gallery__cap">Кадр 49 · 4:45</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="horizon" data-horizon><div class="horizon__sun" data-sun></div></div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/logo.png" alt="Сирецькі нові Сади">
+        <div>Сирецькі нові Сади<span>Візуальна презентація проєкту</span></div>
+      </div>
+      <p class="footer__note">Презентацію підготовлено на основі архітектурної візуалізації, анімаційної кампанії та брендбуку «Сирецькі Сади» V1.0, березень 2026.</p>
+    </div>
+    <div class="footer__bottom">
+      <span>Сирецькі нові Сади © 2026</span>
+      <span>Візуальна презентація для клієнта</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрити">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <button type="button" class="lightbox__prev" id="lightboxPrev" aria-label="Попередній кадр">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button type="button" class="lightbox__next" id="lightboxNext" aria-label="Наступний кадр">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <div class="lightbox__frame">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox__cap" id="lightboxCap"></div>
+  </div>
+  <div class="lightbox__counter" id="lightboxCounter"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
